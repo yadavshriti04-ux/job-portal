@@ -1,0 +1,297 @@
+<DOCTYPE HTML></DOCTYPE>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career HUB -Apply for job</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">Career HUB</a>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Job Form -->
+            <div class="col-md-4">
+                <h4>Post a Job</h4>
+                <form id="jobForm">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Job Title</label>
+                        <input type="text" class="form-control" id="title" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="company" class="form-label">Company</label>
+                        <input type="text" class="form-control" id="company" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Job Description</label>
+                        <textarea class="form-control" id="description" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Post Job</button>
+                </form>
+            </div>
+
+            <!-- Job Listings -->
+            <div class="col-md-8">
+                <h4>Available Jobs</h4>
+                <div id="jobList" class="row row-cols-1 gy-3">
+                    <!-- Jobs will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Section -->
+    <script>
+        const jobForm = document.getElementById('jobForm');
+        const jobList = document.getElementById('jobList');
+
+        jobForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value;
+            const company = document.getElementById('company').value;
+            const location = document.getElementById('location').value;
+            const description = document.getElementById('description').value;
+
+            const jobCard = document.createElement('div');
+            jobCard.classList.add('col');
+            jobCard.innerHTML = `
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">${title}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">${company} - ${location}</h6>
+                        <p class="card-text">${description}</p>
+                        <button class="btn btn-sm btn-outline-danger" onclick="this.closest('.col').remove()">Delete</button>
+                    </div>
+                </div>
+            `;
+
+            jobList.appendChild(jobCard);
+
+            // Clear form
+            jobForm.reset();
+        });
+    </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
+<header>
+    <h1> career HUB</h1>
+    <p> your Gateway to Exciting job opportunities</p>
+
+</header>
+<nav>
+    <a href="#">Home</a>
+    <a href="#"> jobs</a>
+    <a href="#">companies</a>
+    <a href="#">About US</a>
+    <a href="#"> Contact</a>
+</nav>
+<div class="container">
+    <h2> Latest job opening</h2>
+    <div class="job-listing">
+        <h3> Frontend Developer</h3>
+        <p>company: Tech Solution</p>
+        <p>Location: New York,NY</p>
+        <P>Experience:1-2 years</P>
+        <a href="#"class="apply-btn">Apply now</a>
+        <div>
+            <div class="job-listing">
+                <h3>project manager</h3>
+                <p>company: Innovate Corp</p>
+                <p>Experience: 1+years</p>
+            </nav>
+            <div class="container">
+                <h2>job Application Form</h2>
+                <form action="/submit-application"method="POST"enctype="multipart/form-data">
+                    <label for="fullname">full Name*</label>
+                    <input type="text"id="fullname" name="fullname" required>
+                    <label for="email"> Email address*</label>
+                        <input type="email"id="email"name="email" required>
+                        <label for="phone"> phone Number*</label>
+                        <input type="text" id="phone" name="phone" required>
+                        <label for="position">Position Applying for*</label>
+                        <select id="position" name="position" required>
+                            <option value="">--select position--</option>
+                            <option value="Frontend">Frontend Developer</option>
+                            <option value="data-analyst">Data analyst</option>
+                            <option value="project-manager">Project manager</option>
+                        </select>
+                        <label for="resume"> upload Resume(PDF/DOC)*</label>
+                        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                        <label for="coverletter">cover letter</label>
+                        <textarea id="coverletter" name="coverletter" row="5" placeholder="write your cover letter here..."></textarea>
+                        <button type="submit">submit application</button>
+                        <section class="hero">
+                            <h2>find your dream career</h2>
+                            <p>search thousand of job and career opportunities</p>
+                            <div class="search-box">
+                                <input type="text" id="job input" placeholder="searchjob....">
+                                <buuton onclick="searchjob()">search</buuton>
+                                </div>
+                                </section>
+                                <section class="jobs" id="joblist">
+                                    <div class="job-card">
+                                        <h3>Web Developer</h3>
+                                        <p>Location: remote</p>
+                                        <button>apply now</button>
+                                    </div>
+                                </section>
+                </form>
+        </div>
+        <footer>
+            <p>&copy; 2026career HUB. allright reserved,</p>
+        </footer>
+        <script src="script.js"></script>
+    <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+    </html>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            front-family:'poppins',sans-serif;
+        }
+        body{
+            background:#0f172a;
+            color:white;
+        }
+        /* Header*/
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 60px;
+            background:#020617;
+        }
+        .logo{
+            front-size:24px;
+            front-weight:600;
+        }
+        nav a{
+            margin:0 15px;
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+        }
+        nav a:hover{
+            color:#38bdf8;
+        }
+        .login{
+            padding:8px 18px;
+            border:none;
+            background:#38bdf8;
+            color:black;
+            border-radius:20px;
+            cursor:pointer;
+        }
+        /*Hero*/
+        .hero{
+            text-align:center;
+            padding:120px 20px;
+            background:linera-gradient(135deg,#0f172a,#1e293b);
+        }
+        .hero h1{
+            front-size:50px;
+            margin-botton:10px;
+        }
+        .hero p{
+            color:#94a3b8;
+        }
+        /*search*/
+        .search{
+            margin-top:30px;
+        }
+        .serach input{
+
+        }
+        
+            
